@@ -1,0 +1,45 @@
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">Note-taking App Favicon</title>
+  <desc id="desc">Rounded square with a paper note and a pencil</desc>
+  <style>
+    .bg { fill: #008080; }            /* Light theme background */
+    .paper { fill: #FFFFFF; }         /* Paper */
+    .fold { fill: #E6EEFF; }          /* Page fold */
+    .pencil { fill: #FFB74D; }        /* Pencil body */
+    .pencil-tip { fill: #8D6E63; }    /* Wooden tip */
+    .pencil-lead { fill: #212121; }   /* Graphite */
+
+    /* Auto dark theme */
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #111827; }          /* Dark slate */
+      .paper { fill: #F9FAFB; }
+      .fold { fill: #E5E7EB; }
+    }
+  </style>
+
+  <!-- Rounded square background -->
+  <rect x="4" y="4" width="56" height="56" rx="12" class="bg"/>
+
+  <!-- Paper note -->
+  <rect x="16" y="14" width="32" height="34" rx="4" class="paper"/>
+  <!-- Folded corner -->
+  <path d="M44 14 L52 22 L44 22 Z" class="fold"/>
+
+  <!-- Horizontal lines on the note -->
+  <rect x="20" y="24" width="22" height="2" rx="1" opacity="0.25"/>
+  <rect x="20" y="29" width="18" height="2" rx="1" opacity="0.25"/>
+  <rect x="20" y="34" width="22" height="2" rx="1" opacity="0.25"/>
+
+  <!-- Pencil (diagonal) -->
+  <!-- Body -->
+  <path d="M42 22 L46 26 L28 44 L24 40 Z" class="pencil"/>
+  <!-- Wooden tip -->
+  <path d="M46 26 L50 22 L48 20 L44 24 Z" class="pencil-tip"/>
+  <!-- Lead -->
+  <path d="M48 20 L50 22 L49 21 Z" class="pencil-lead"/>
+
+  <!-- Subtle shadow for depth -->
+  <g opacity="0.08">
+    <path d="M28 44 L46 26 L50 22 L32 40 Z"/>
+  </g>
+</svg>
