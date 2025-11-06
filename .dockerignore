@@ -1,0 +1,11 @@
+.git
+node_modules
+client/node_modules
+npm-debug.log*
+.dockerignore
+dist
+client/dist
+uploads
+data
+.env
+client/.env*

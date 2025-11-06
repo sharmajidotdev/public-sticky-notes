@@ -1,0 +1,15 @@
+node_modules
+client/node_modules
+.env
+client/.env*
+dist
+client/dist
+uploads/*
+!uploads/.gitkeep
+data/*
+!data/.gitkeep
+*.log
+*.sqlite
+*.db
+coverage
+.DS_Store
