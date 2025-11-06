@@ -6,14 +6,14 @@ const MAX_NOTE_LENGTH = 1000;
 const MAX_FILE_SIZE_MB = 10;
 const MAX_TOTAL_STORAGE_MB = 100;
 const COLOR_PALETTE = [
-  "#f4f5f7",
-  "#fff4ce",
+  "#fef9c3",
+  "#cffafe",
+  "#e0f2fe",
+  "#fce7f3",
+  "#fae8ff",
+  "#d9f99d",
   "#fde68a",
-  "#fecdd3",
-  "#c7d2fe",
-  "#bae6fd",
-  "#bbf7d0",
-  "#fbcfe8",
+  "#f1f5f9",
 ];
 
 function App() {
@@ -288,11 +288,14 @@ function App() {
             </p>
           )}
           <div className="notes-grid">
-            {sortedNotes.map((note) => (
+            {sortedNotes.map((note, index) => (
               <article
                 key={note.id}
                 className="note-card"
-                style={{ backgroundColor: note.color || COLOR_PALETTE[0] }}
+                style={{
+                  "--note-color": note.color || COLOR_PALETTE[0],
+                  "--card-index": index,
+                }}
               >
                 <header>
                   <h3>{note.title || "Untitled"}</h3>

@@ -41,15 +41,18 @@ npm run build   # builds the React app into client/dist
 npm start       # serves the API and static client on the same port (3000)
 ```
 
-## Deployment (Railway)
+## Deployment (Render)
 
-1. Push this repository to your Git provider.
-2. Create a new **Node.js** service in Railway and connect the repo.
-3. Ensure the default build command (`npm install`) runs. The root `postinstall` script automatically installs client dependencies and runs `npm --prefix client run build`.
-4. The default start command (`npm start`) launches the Express server that also serves the built frontend.
-5. Optionally set `NPM_CONFIG_PRODUCTION=false` in Railway if you run into missing dev dependencies during build (Vite needs them).
+1. Push the repository to GitHub (or GitLab/Bitbucket).
+2. In Render, create a new **Web Service** and connect the repo.
+3. Use the following settings:
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+4. The root `postinstall` script installs client dependencies and creates the production build automatically.
+5. Render file systems are ephemeral—if you need uploads to persist across restarts, attach a **Persistent Disk** and mount it at `/data` and `/uploads`, or set the `NOTES_*` env vars to point to the mounted paths.
+6. If the build fails because devDependencies are pruned, set an environment variable `NPM_CONFIG_PRODUCTION=false` so Vite remains available during the build.
 
-The service exposes uploads through `/uploads/*`. Railway’s ephemeral filesystem means uploads disappear whenever the container restarts—perfect for this app’s temporary nature.
+The service exposes uploads through `/uploads/*`; without persistent storage they vanish on each deploy/restart, which can be fine for the app’s short-lived design.
 
 ## Project Structure
 
